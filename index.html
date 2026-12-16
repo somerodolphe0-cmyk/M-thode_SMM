@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Méthode SMM</title>
+  <title>Méthode SME</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b0d10" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -17,10 +17,8 @@
       --text: #f5f6f8;
       --muted: #9aa3b2;
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --border: rgba(212, 175, 55, 0.22);
+      --border: rgba(212, 175, 55, 0.25);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -36,8 +34,9 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 12px;
       margin-bottom: 14px;
+      gap: 8px;
     }
-    .brand { font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--gold); }
     .badge {
       font-size: 11px;
       padding: 5px 9px;
@@ -45,6 +44,7 @@
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--gold);
+      white-space: nowrap;
     }
     .modes {
       display: grid;
@@ -71,6 +71,7 @@
       gap: 8px;
       margin-bottom: 14px;
       overflow-x: auto;
+      padding-bottom: 4px;
     }
     .tab-btn {
       padding: 8px 12px;
@@ -99,7 +100,7 @@
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     input, select, button {
       border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
       background: var(--card-2);
       color: var(--text);
       padding: 10px 12px;
@@ -120,18 +121,47 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .cat-item {
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .major-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .major-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--card-2);
-      margin-bottom: 8px;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .expense { color: var(--red); font-weight: 700; }
-    .income { color: var(--green); font-weight: 700; }
-    .gold-txt { color: var(--gold); font-weight: 800; }
+    .major-name { font-size: 15px; font-weight: 800; color: var(--gold); }
+    .sub-wrap {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+    .sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(11, 13, 16, 0.55);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
     .summary-box {
       background: linear-gradient(135deg, #1b170b, #141820);
       border: 1px solid var(--gold);
@@ -139,74 +169,77 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .tx-item {
+    .tx-row {
       padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.06);
       font-size: 13px;
     }
-    .tx-item:last-child { border-bottom: none; }
+    .tx-row:last-child { border-bottom: none; }
+    .expense { color: var(--red); font-weight: 700; }
+    .income { color: var(--green); font-weight: 700; }
+    .gold-txt { color: var(--gold); font-weight: 800; }
     .muted { color: var(--muted); font-size: 12px; }
-    .auth-box {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
   <div class="header">
-    <div class="brand">MÉTHODE SMM</div>
-    <div id="netBadge" class="badge">Vérification...</div>
+    <div class="brand">MÉTHODE SME</div>
+    <div id="netBadge" class="badge">Hors ligne • Local</div>
   </div>
 
   <div class="modes">
-    <button id="btnMaison" class="mode-btn active" onclick="setMode('maison')">🏠 Maison</button>
-    <button id="btnSylva" class="mode-btn" onclick="setMode('sylva')">⚡ Dépenses de Sylva</button>
+    <button id="btnMaison" class="mode-btn active" type="button">🏠 Maison</button>
+    <button id="btnSylva" class="mode-btn" type="button">⚡ Dépenses de Sylva</button>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="setTab('dashboard', this)">Suivi du mois</button>
-    <button class="tab-btn" onclick="setTab('history', this)">Historique</button>
-    <button class="tab-btn" onclick="setTab('archives', this)">Archives</button>
-    <button class="tab-btn" onclick="setTab('coach', this)">Coach Épargne</button>
-    <button class="tab-btn" onclick="setTab('account', this)">Compte & Cloud</button>
+    <button class="tab-btn active" data-tab="dashboard" type="button">Suivi du mois</button>
+    <button class="tab-btn" data-tab="history" type="button">Historique</button>
+    <button class="tab-btn" data-tab="archives" type="button">Archives</button>
+    <button class="tab-btn" data-tab="coach" type="button">Coach Épargne</button>
+    <button class="tab-btn" data-tab="account" type="button">Compte & Cloud</button>
   </div>
 
   <div id="view-dashboard">
     <div class="card">
       <h3>🎤 Enregistrement oral ou manuel</h3>
       <div class="row">
-        <button class="btn-voice" onclick="startVoice()">🎙️ Parler (ex: 5000 essence)</button>
-        <select id="txType" onchange="toggleTypeStyle()">
+        <button id="btnVoice" class="btn-voice" type="button">🎙️ Parler (ex: 500 tomate ou 5000 essence)</button>
+        <select id="txType">
           <option value="expense">Dépense (Rouge)</option>
           <option value="income">Revenu (Vert)</option>
         </select>
       </div>
       <div class="row">
-        <select id="txCategory"></select>
+        <select id="txTarget"></select>
         <input id="txAmount" type="number" placeholder="Montant (FCFA)" />
       </div>
       <div class="row">
         <input id="txNote" type="text" placeholder="Note / libellé (optionnel)" />
-        <button class="btn-gold" onclick="addTransaction()">Enregistrer</button>
+        <button id="btnAddTx" class="btn-gold" type="button">Enregistrer</button>
       </div>
       <div id="voiceStatus" class="muted">Horodatage automatique activé (date + heure exactes).</div>
     </div>
 
     <div class="card">
-      <h3>➕ Nouvelle catégorie personnalisée</h3>
+      <h3>➕ Grands points et sous-points</h3>
       <div class="row">
-        <input id="newCatName" type="text" placeholder="Nom de la catégorie..." />
-        <button class="btn-gold" onclick="addCustomCategory()">Ajouter</button>
+        <input id="newMajorInput" type="text" placeholder="Nouveau grand point..." />
+        <button id="btnAddMajor" class="btn-gold" type="button">+ Grand point</button>
+      </div>
+      <div class="row">
+        <select id="parentMajorSelect"></select>
+        <input id="newSubInput" type="text" placeholder="Nouveau sous-point..." />
+        <button id="btnAddSub" class="btn-gold" type="button">+ Sous-point</button>
       </div>
     </div>
 
     <div class="card">
-      <h3 id="catListTitle">Catégories du mois (FCFA)</h3>
-      <div id="categoryTotals"></div>
+      <h3 id="structureTitle">Structure du mois (FCFA)</h3>
+      <div id="structureList"></div>
     </div>
 
-    <div id="globalSummary" class="summary-box"></div>
+    <div id="summaryCard" class="summary-box"></div>
   </div>
 
   <div id="view-history" class="card" style="display:none;">
@@ -216,388 +249,367 @@
 
   <div id="view-archives" class="card" style="display:none;">
     <h3>🗂️ Archives mensuelles (Rien n'est supprimé)</h3>
-    <div class="muted" style="margin-bottom:10px;">
-      Tous les mois précédents restent conservés ici avec leurs totaux.
-    </div>
     <div id="archivesList"></div>
   </div>
 
   <div id="view-coach" class="card" style="display:none;">
     <h3>💡 Solution fin de mois : réduire & épargner</h3>
-    <div id="coachContent"></div>
+    <div id="coachList"></div>
   </div>
 
   <div id="view-account" class="card" style="display:none;">
     <h3>☁️ Connexion & Synchronisation Supabase</h3>
-    <div id="syncStatusText" class="muted" style="margin-bottom:10px;"></div>
+    <div id="syncInfo" class="muted" style="margin-bottom:10px;"></div>
     <div class="row">
       <input id="authEmail" type="email" placeholder="Ton adresse email" />
-      <input id="authPassword" type="password" placeholder="Mot de passe" />
+      <input id="authPass" type="password" placeholder="Mot de passe" />
     </div>
     <div class="row">
-      <button class="btn-gold" onclick="signInOrUp()">Connexion / Inscription</button>
-      <button onclick="syncNow()">Synchroniser maintenant</button>
-      <button onclick="signOut()">Déconnexion</button>
+      <button id="btnAuth" class="btn-gold" type="button">Connexion / Inscription</button>
+      <button id="btnSync" type="button">Synchroniser</button>
+      <button id="btnLogout" type="button">Déconnexion</button>
     </div>
-    <div id="authMsg" class="auth-box"></div>
+    <div id="authStatus" class="muted"></div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://ednbghubjpmnxwuezdan.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_CAJxZ43_wqraVmooOtE5Ig_C93p9YuU";
+    const DB_KEY = "methode_sme_final_v1";
 
-    const DEFAULT_CATEGORIES = {
+    const INITIAL_DATA = {
       maison: [
-        "Nourritures achetées",
-        "Nourritures préparées par soi",
-        "Électricité",
-        "Eau",
-        "Lessive",
-        "Pressing"
+        {
+          id: "m_prep",
+          name: "Nourriture préparée",
+          subs: ["Tomate", "Oignon", "Sel", "Pâte de tomate"]
+        },
+        {
+          id: "m_achat",
+          name: "Nourriture achetée",
+          subs: ["Haricots", "Riz gras"]
+        },
+        { id: "m_elec", name: "Électricité", subs: ["Facture / Recharge"] },
+        { id: "m_eau", name: "Eau", subs: ["Facture / Bidon"] },
+        { id: "m_lessive", name: "Lessive", subs: ["Savon / Détergent"] },
+        { id: "m_pressing", name: "Pressing", subs: ["Lavage / Repassage"] }
       ],
       sylva: [
-        "Essence",
-        "Nourriture",
-        "Parking",
-        "Alcool",
-        "Unité / Méga",
-        "Chaussures",
-        "Chaussettes",
-        "Habits / Pull",
-        "Revenus divers"
+        { id: "s_essence", name: "Essence", subs: ["Carburant"] },
+        { id: "s_nourriture", name: "Nourriture", subs: ["Repas / Encas"] },
+        { id: "s_parking", name: "Parking", subs: ["Stationnement / Gardien"] },
+        { id: "s_alcool", name: "Alcool", subs: ["Boissons"] },
+        { id: "s_mega", name: "Unité / Méga", subs: ["Crédit / Forfait"] },
+        { id: "s_chaussures", name: "Chaussures", subs: ["Achat / Entretien"] },
+        { id: "s_chaussettes", name: "Chaussettes", subs: ["Achat"] },
+        { id: "s_habits", name: "Habits / Pull", subs: ["Vêtements / Pull"] },
+        { id: "s_revenus", name: "Revenus divers", subs: ["Entrées / Gains"] }
       ]
     };
 
-    const STORAGE_KEY = "methode_smm_state_v1";
-    let currentMode = "maison";
-    let currentTab = "dashboard";
+    let mode = "maison";
     let sb = null;
-    let currentUser = null;
+    let user = null;
 
-    if (
-      SUPABASE_URL.startsWith("https://") &&
-      SUPABASE_ANON_KEY.length > 10 &&
-      window.supabase
-    ) {
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
-
-    function getCurrentMonthKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    }
-
-    function formatFCFA(n) {
-      return `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
-    }
-
-    function formatDateTime(iso) {
-      const d = new Date(iso);
-      return d.toLocaleString("fr-FR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-    }
-
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          return JSON.parse(raw);
-        } catch (e) {}
+    try {
+      if (window.supabase && SUPABASE_URL.startsWith("https://")) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
+    } catch (_) {}
+
+    function freshState() {
       return {
-        categories: {
-          maison: [...DEFAULT_CATEGORIES.maison],
-          sylva: [...DEFAULT_CATEGORIES.sylva]
-        },
-        transactions: [],
-        pendingSync: []
+        groups: JSON.parse(JSON.stringify(INITIAL_DATA)),
+        tx: [],
+        queue: []
       };
     }
 
-    let state = loadState();
-
-    function ensureDefaultCategories() {
-      state.categories = state.categories || {};
-      state.categories.maison = state.categories.maison || [...DEFAULT_CATEGORIES.maison];
-      state.categories.sylva = state.categories.sylva || [...DEFAULT_CATEGORIES.sylva];
-      for (const c of DEFAULT_CATEGORIES.maison) {
-        if (!state.categories.maison.includes(c)) state.categories.maison.push(c);
-      }
-      for (const c of DEFAULT_CATEGORIES.sylva) {
-        if (!state.categories.sylva.includes(c)) state.categories.sylva.push(c);
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return freshState();
+        const p = JSON.parse(raw);
+        const s = freshState();
+        if (p && p.groups) {
+          if (Array.isArray(p.groups.maison) && p.groups.maison.length) s.groups.maison = p.groups.maison;
+          if (Array.isArray(p.groups.sylva) && p.groups.sylva.length) s.groups.sylva = p.groups.sylva;
+        }
+        if (p && Array.isArray(p.tx)) s.tx = p.tx;
+        if (p && Array.isArray(p.queue)) s.queue = p.queue;
+        return s;
+      } catch (_) {
+        return freshState();
       }
     }
+
+    let app = loadState();
 
     function saveState() {
-      ensureDefaultCategories();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(DB_KEY, JSON.stringify(app)); } catch (_) {}
     }
 
-    function updateNetBadge() {
-      const badge = document.getElementById("netBadge");
-      const online = navigator.onLine;
-      const pending = (state.pendingSync || []).length;
-      if (!online) {
-        badge.textContent = "Hors ligne • Local";
-        badge.style.color = "#f59e0b";
-      } else if (pending > 0) {
-        badge.textContent = `En ligne • ${pending} à synchro`;
-        badge.style.color = "#f59e0b";
-      } else {
-        badge.textContent = currentUser ? "En ligne • Cloud OK" : "En ligne • Prêt";
-        badge.style.color = "#22c55e";
-      }
-      document.getElementById("syncStatusText").textContent =
-        `État réseau : ${online ? "Connecté" : "Hors ligne"} | Utilisateur : ${
-          currentUser ? currentUser.email : "Mode local (non connecté)"
-        } | En attente cloud : ${pending}`;
+    function monthNow() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.getElementById("btnMaison").classList.toggle("active", mode === "maison");
-      document.getElementById("btnSylva").classList.toggle("active", mode === "sylva");
-
-      const typeSelect = document.getElementById("txType");
-      if (mode === "maison") {
-        typeSelect.value = "expense";
-        typeSelect.disabled = true;
-      } else {
-        typeSelect.disabled = false;
-      }
-      toggleTypeStyle();
-      populateCategories();
-      renderAll();
+    function fcfa(n) {
+      return `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
     }
 
-    function toggleTypeStyle() {
-      const typeSelect = document.getElementById("txType");
-      typeSelect.style.color = typeSelect.value === "income" ? "#22c55e" : "#ef4444";
+    function dtLabel(iso) {
+      const d = new Date(iso);
+      return isNaN(d.getTime())
+        ? ""
+        : d.toLocaleString("fr-FR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
     }
 
-    function populateCategories() {
-      ensureDefaultCategories();
-      const select = document.getElementById("txCategory");
-      const cats = state.categories[currentMode] || [];
-      select.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    function norm(s) {
+      return String(s || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
     }
 
-    function setTab(tab, el) {
-      currentTab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (el) el.classList.add("active");
-      ["dashboard", "history", "archives", "coach", "account"].forEach(v => {
-        document.getElementById(`view-${v}`).style.display = v === tab ? "block" : "none";
-      });
-      renderAll();
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
+    function esc(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function addCustomCategory() {
-      const input = document.getElementById("newCatName");
-      const name = input.value.trim();
-      if (!name) return;
-      ensureDefaultCategories();
-      if (!state.categories[currentMode].includes(name)) {
-        state.categories[currentMode].push(name);
-        saveState();
-        populateCategories();
-        renderAll();
+    function refreshBadge() {
+      const badge = document.getElementById("netBadge");
+      const q = app.queue.length;
+      if (!navigator.onLine) {
+        badge.textContent = "Hors ligne • Local";
+        badge.style.color = "#f59e0b";
+      } else if (q > 0) {
+        badge.textContent = `En ligne • ${q} à synchro`;
+        badge.style.color = "#f59e0b";
+      } else {
+        badge.textContent = user ? "En ligne • Cloud OK" : "En ligne • Prêt";
+        badge.style.color = "#22c55e";
       }
-      input.value = "";
+      const info = document.getElementById("syncInfo");
+      if (info) {
+        info.textContent = `Réseau : ${navigator.onLine ? "En ligne" : "Hors ligne"} | Compte : ${user ? user.email : "Local"} | En attente : ${q}`;
+      }
     }
 
-    function addTransaction(override = null) {
-      const amountVal = override ? override.amount : Number(document.getElementById("txAmount").value);
-      const categoryVal = override ? override.category : document.getElementById("txCategory").value;
-      const typeVal =
-        currentMode === "maison"
-          ? "expense"
-          : override
-          ? override.type
-          : document.getElementById("txType").value;
-      const noteVal = override ? override.note : document.getElementById("txNote").value.trim();
+    function styleTypeSelect() {
+      const sel = document.getElementById("txType");
+      sel.style.color = sel.value === "income" ? "#22c55e" : "#ef4444";
+    }
 
-      if (!amountVal || amountVal <= 0) {
+    function switchMode(nextMode) {
+      mode = nextMode === "sylva" ? "sylva" : "maison";
+      document.getElementById("btnMaison").classList.toggle("active", mode === "maison");
+      document.getElementById("btnSylva").classList.toggle("active", mode === "sylva");
+      const typeSel = document.getElementById("txType");
+      if (mode === "maison") {
+        typeSel.value = "expense";
+        typeSel.disabled = true;
+      } else {
+        typeSel.disabled = false;
+      }
+      styleTypeSelect();
+      renderSelects();
+      renderAll();
+    }
+
+    function renderSelects(selectedTarget = null) {
+      const groups = app.groups[mode] || [];
+      const targetSel = document.getElementById("txTarget");
+      const parentSel = document.getElementById("parentMajorSelect");
+      const tOpts = [];
+      const pOpts = [];
+
+      groups.forEach(g => {
+        pOpts.push(`<option value="${esc(g.id)}">${esc(g.name)}</option>`);
+        if (g.subs && g.subs.length) {
+          g.subs.forEach(sub => {
+            tOpts.push(`<option value="sub:${esc(g.id)}::${esc(sub)}">${esc(g.name)} → ${esc(sub)}</option>`);
+          });
+        } else {
+          tOpts.push(`<option value="maj:${esc(g.id)}">${esc(g.name)}</option>`);
+        }
+      });
+
+      targetSel.innerHTML = tOpts.join("");
+      parentSel.innerHTML = pOpts.join("");
+      if (selectedTarget && [...targetSel.options].some(o => o.value === selectedTarget)) {
+        targetSel.value = selectedTarget;
+      }
+    }
+
+    function addMajor() {
+      const inp = document.getElementById("newMajorInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      const groups = app.groups[mode];
+      if (!groups.some(g => norm(g.name) === norm(name))) {
+        const id = "g_" + Date.now();
+        groups.push({ id, name, subs: [] });
+        saveState();
+        renderSelects(`maj:${id}`);
+        document.getElementById("parentMajorSelect").value = id;
+        renderAll();
+      }
+      inp.value = "";
+    }
+
+    function delMajor(id) {
+      const g = app.groups[mode].find(x => x.id === id);
+      if (!g) return;
+      if (!confirm(`Supprimer le grand point "${g.name}" ?`)) return;
+      app.groups[mode] = app.groups[mode].filter(x => x.id !== id);
+      saveState();
+      renderSelects();
+      renderAll();
+    }
+
+    function addSub() {
+      const pId = document.getElementById("parentMajorSelect").value;
+      const inp = document.getElementById("newSubInput");
+      const subName = inp.value.trim();
+      if (!pId || !subName) return;
+      const g = app.groups[mode].find(x => x.id === pId);
+      if (!g) return;
+      g.subs = g.subs || [];
+      if (!g.subs.some(s => norm(s) === norm(subName))) {
+        g.subs.push(subName);
+        saveState();
+        renderSelects(`sub:${g.id}::${subName}`);
+        renderAll();
+      }
+      inp.value = "";
+    }
+
+    function delSub(gId, subName) {
+      const g = app.groups[mode].find(x => x.id === gId);
+      if (!g) return;
+      if (!confirm(`Supprimer le sous-point "${subName}" ?`)) return;
+      g.subs = (g.subs || []).filter(s => s !== subName);
+      saveState();
+      renderSelects();
+      renderAll();
+    }
+
+    function resolveTarget(val) {
+      const groups = app.groups[mode] || [];
+      if (val && val.startsWith("sub:")) {
+        const raw = val.slice(4);
+        const idx = raw.indexOf("::");
+        const gId = raw.slice(0, idx);
+        const sub = raw.slice(idx + 2);
+        const g = groups.find(x => x.id === gId);
+        return {
+          groupId: gId,
+          groupName: g ? g.name : "Catégorie",
+          subName: sub,
+          label: `${g ? g.name : "Catégorie"} — ${sub}`
+        };
+      }
+      const gId = val && val.startsWith("maj:") ? val.slice(4) : val;
+      const g = groups.find(x => x.id === gId) || groups[0];
+      return {
+        groupId: g ? g.id : "gen",
+        groupName: g ? g.name : "Général",
+        subName: null,
+        label: g ? g.name : "Général"
+      };
+    }
+
+    function recordTx(custom = null) {
+      const amt = custom ? custom.amount : Number(document.getElementById("txAmount").value);
+      const tgt = custom ? custom.target : document.getElementById("txTarget").value;
+      const type = mode === "maison" ? "expense" : (custom ? custom.type : document.getElementById("txType").value);
+      const note = custom ? custom.note : document.getElementById("txNote").value.trim();
+
+      if (!amt || amt <= 0) {
         alert("Entre un montant valide en FCFA.");
         return;
       }
 
-      const now = new Date();
-      const tx = {
-        id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        mode: currentMode,
-        type: typeVal,
-        category: categoryVal,
-        amount: Math.round(amountVal),
-        note: noteVal,
-        monthKey: getCurrentMonthKey(),
-        createdAt: now.toISOString()
+      const info = resolveTarget(tgt);
+      const item = {
+        id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        mode,
+        type,
+        groupId: info.groupId,
+        groupName: info.groupName,
+        subName: info.subName,
+        category: info.label,
+        amount: Math.round(amt),
+        note,
+        month: monthNow(),
+        createdAt: new Date().toISOString()
       };
 
-      state.transactions.unshift(tx);
-      state.pendingSync = state.pendingSync || [];
-      state.pendingSync.push(tx);
+      app.tx.unshift(item);
+      app.queue.push(item);
       saveState();
 
-      if (!override) {
+      if (!custom) {
         document.getElementById("txAmount").value = "";
         document.getElementById("txNote").value = "";
       }
 
-      updateNetBadge();
       renderAll();
-      if (navigator.onLine && currentUser) {
-        syncNow();
-      }
+      refreshBadge();
+      if (navigator.onLine && user) syncData();
     }
 
-    function detectCategoryFromSpeech(text, mode) {
-      const t = text.toLowerCase();
-      const mapMaison = [
-        { keys: ["prépar", "cuisin", "maison", "marmite", "riz préparé"], cat: "Nourritures préparées par soi" },
-        { keys: ["achet", "marché", "pain", "beignet", "spaghetti", "nourriture"], cat: "Nourritures achetées" },
-        { keys: ["électricité", "courant", "sonabel", "cash power"], cat: "Électricité" },
-        { keys: ["eau", "onea", "bidon"], cat: "Eau" },
-        { keys: ["lessive", "savon", "omo"], cat: "Lessive" },
-        { keys: ["pressing", "repasse"], cat: "Pressing" }
-      ];
-      const mapSylva = [
-        { keys: ["essence", "carburant", "station"], cat: "Essence" },
-        { keys: ["parking", "gardien"], cat: "Parking" },
-        { keys: ["alcool", "bière", "vin", "boisson"], cat: "Alcool" },
-        { keys: ["unité", "méga", "forfait", "connexion", "credit", "crédit"], cat: "Unité / Méga" },
-        { keys: ["chaussure", "basket", "soulier"], cat: "Chaussures" },
-        { keys: ["chaussette"], cat: "Chaussettes" },
-        { keys: ["habit", "pull", "chemise", "pantalon", "tshirt", "tee-shirt", "vetement", "vêtement"], cat: "Habits / Pull" },
-        { keys: ["nourriture", "manger", "bouffe", "déjeuner", "dîner", "repas"], cat: "Nourriture" },
-        { keys: ["revenu", "reçu", "recu", "gagné", "gagne", "vente", "salaire", "entrée", "entree"], cat: "Revenus divers" }
-      ];
-
-      const list = mode === "maison" ? mapMaison : mapSylva;
-      for (const item of list) {
-        if (item.keys.some(k => t.includes(k))) {
-          if (!state.categories[mode].includes(item.cat)) {
-            state.categories[mode].push(item.cat);
-            saveState();
-            populateCategories();
-          }
-          return item.cat;
+    function matchVoiceTarget(text) {
+      const t = norm(text);
+      const groups = app.groups[mode] || [];
+      for (const g of groups) {
+        for (const s of (g.subs || [])) {
+          if (t.includes(norm(s))) return `sub:${g.id}::${s}`;
+        }
+        if (t.includes(norm(g.name))) {
+          return (g.subs && g.subs.length) ? `sub:${g.id}::${g.subs[0]}` : `maj:${g.id}`;
         }
       }
-      return state.categories[mode][0];
+      const first = groups[0];
+      return first ? ((first.subs && first.subs.length) ? `sub:${first.id}::${first.subs[0]}` : `maj:${first.id}`) : "";
     }
 
-    function startVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const statusEl = document.getElementById("voiceStatus");
-      if (!SpeechRecognition) {
-        statusEl.textContent = "Reconnaissance vocale non supportée ici : saisis manuellement ci-dessous.";
+    function startVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById("voiceStatus");
+      if (!SR) {
+        st.textContent = "Micro non disponible ici : saisis manuellement.";
         return;
       }
-      const rec = new SpeechRecognition();
+      const rec = new SR();
       rec.lang = "fr-FR";
-      rec.interimResults = false;
-      statusEl.textContent = "🎙️ Écoute en cours... dis le montant et la catégorie.";
-
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const cleaned = transcript.replace(/\s+/g, " ").trim();
-        const numMatch = cleaned.match(/(\d[\d\s.,]*)/);
-        const amount = numMatch ? Number(numMatch[1].replace(/[^\d]/g, "")) : 0;
-
-        let type = "expense";
-        if (
-          currentMode === "sylva" &&
-          /(revenu|reçu|recu|gagné|gagne|vente|salaire|entrée|entree)/i.test(cleaned)
-        ) {
-          type = "income";
-        }
-
-        const cat = detectCategoryFromSpeech(cleaned, currentMode);
-        document.getElementById("txAmount").value = amount || "";
-        document.getElementById("txCategory").value = cat;
-        if (currentMode === "sylva") {
+      st.textContent = "🎙️ Écoute en cours...";
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript.trim();
+        const m = spoken.match(/(\d[\d\s.,]*)/);
+        const amt = m ? Number(m[1].replace(/[^\d]/g, "")) : 0;
+        const type = (mode === "sylva" && /(revenu|recu|reçu|gagne|gagné|vente|salaire)/i.test(spoken))
+          ? "income"
+          : "expense";
+        const tgt = matchVoiceTarget(spoken);
+        renderSelects(tgt);
+        if (mode === "sylva") {
           document.getElementById("txType").value = type;
-          toggleTypeStyle();
+          styleTypeSelect();
         }
-        document.getElementById("txNote").value = cleaned;
-
-        if (amount > 0) {
-          addTransaction({
-            amount,
-            category: cat,
-            type,
-            note: cleaned
-          });
-          statusEl.textContent = `✅ Enregistré : ${formatFCFA(amount)} (${cat}) — "${cleaned}"`;
-        } else {
-          statusEl.textContent = `Entendu : "${cleaned}" — précise le montant puis clique Enregistrer.`;
-        }
-      };
-
-      rec.onerror = () => {
-        statusEl.textContent = "Micro interrompu ou hors ligne : tu peux enregistrer manuellement juste en dessous.";
-      };
-
-      rec.start();
-    }
-
-    function renderDashboard() {
-      ensureDefaultCategories();
-      const monthKey = getCurrentMonthKey();
-      const monthTx = state.transactions.filter(
-        t => t.monthKey === monthKey && t.mode === currentMode
-      );
-
-      document.getElementById("catListTitle").textContent =
-        currentMode === "maison"
-          ? `Catégories Maison (${monthKey})`
-          : `Catégories Sylva (${monthKey})`;
-
-      const cats = state.categories[currentMode] || [];
-      let html = "";
-      let totalExpense = 0;
-      let totalIncome = 0;
-
-      cats.forEach(cat => {
-        const catTx = monthTx.filter(t => t.category === cat);
-        const exp = catTx.filter(t => t.type === "expense").reduce((s, x) => s + x.amount, 0);
-        const inc = catTx.filter(t => t.type === "income").reduce((s, x) => s + x.amount, 0);
-        totalExpense += exp;
-        totalIncome += inc;
-
-        let rightSide = `<span class="expense">-${formatFCFA(exp)}</span>`;
-        if (currentMode === "sylva") {
-          rightSide = `
-            <span class="income">+${formatFCFA(inc)}</span>
-            <span class="expense" style="margin-left:10px;">-${formatFCFA(exp)}</span>
-          `;
-        }
-
-        html += `
-          <div class="cat-item">
-            <span>${escapeHtml(cat)}</span>
-            <div>${rightSide}</div>
-          </div>
-        `;
-      });
-
-      document.getElementById("categoryTotals").innerHTML = html;
-
-      const summaryEl = document.getElementById("globalSummary");
-      if (currentMode === "maison") {
-        summaryEl.innerHTML = `
-          <div class="mu
+        document.getElementById("txAmount").value = amt || "";
+        document.getElementById("txNote").value = spoken;
+        if (amt > 0) {
+          recordTx({ amount: amt, target: tgt, type, note: spoken });
+          st.textContent = `✅ Enregistré : ${fcfa(amt)} (${
