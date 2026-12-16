@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Méthode SME</title>
+  <title>M\u00e9thode SME</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b0d10" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -179,34 +179,46 @@
     .income { color: var(--green); font-weight: 700; }
     .gold-txt { color: var(--gold); font-weight: 800; }
     .muted { color: var(--muted); font-size: 12px; }
+    .err-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
+  <div id="errBanner" class="err-banner"></div>
+
   <div class="header">
-    <div class="brand">MÉTHODE SME</div>
-    <div id="netBadge" class="badge">Hors ligne • Local</div>
+    <div class="brand">M\u00c9THODE SME</div>
+    <div id="netBadge" class="badge">Hors ligne \u2022 Local</div>
   </div>
 
   <div class="modes">
-    <button id="btnMaison" class="mode-btn active" type="button">🏠 Maison</button>
-    <button id="btnSylva" class="mode-btn" type="button">⚡ Dépenses de Sylva</button>
+    <button id="btnMaison" class="mode-btn active" type="button">\ud83c\udfe0 Maison</button>
+    <button id="btnSylva" class="mode-btn" type="button">\u26a1 D\u00e9penses de Sylva</button>
   </div>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="dashboard" type="button">Suivi du mois</button>
     <button class="tab-btn" data-tab="history" type="button">Historique</button>
     <button class="tab-btn" data-tab="archives" type="button">Archives</button>
-    <button class="tab-btn" data-tab="coach" type="button">Coach Épargne</button>
-    <button class="tab-btn" data-tab="account" type="button">Compte & Cloud</button>
+    <button class="tab-btn" data-tab="coach" type="button">Coach \u00c9pargne</button>
+    <button class="tab-btn" data-tab="account" type="button">Compte &amp; Cloud</button>
   </div>
 
   <div id="view-dashboard">
     <div class="card">
-      <h3>🎤 Enregistrement oral ou manuel</h3>
+      <h3>\ud83c\udfa4 Enregistrement oral ou manuel</h3>
       <div class="row">
-        <button id="btnVoice" class="btn-voice" type="button">🎙️ Parler (ex: 500 tomate ou 5000 essence)</button>
+        <button id="btnVoice" class="btn-voice" type="button">\ud83c\udf99\ufe0f Parler (ex: 500 tomate ou 5000 essence)</button>
         <select id="txType">
-          <option value="expense">Dépense (Rouge)</option>
+          <option value="expense">D\u00e9pense (Rouge)</option>
           <option value="income">Revenu (Vert)</option>
         </select>
       </div>
@@ -215,14 +227,14 @@
         <input id="txAmount" type="number" placeholder="Montant (FCFA)" />
       </div>
       <div class="row">
-        <input id="txNote" type="text" placeholder="Note / libellé (optionnel)" />
+        <input id="txNote" type="text" placeholder="Note / libell\u00e9 (optionnel)" />
         <button id="btnAddTx" class="btn-gold" type="button">Enregistrer</button>
       </div>
-      <div id="voiceStatus" class="muted">Horodatage automatique activé (date + heure exactes).</div>
+      <div id="voiceStatus" class="muted">Horodatage automatique activ\u00e9 (date + heure exactes).</div>
     </div>
 
     <div class="card">
-      <h3>➕ Grands points et sous-points</h3>
+      <h3>\u2795 Grands points et sous-points</h3>
       <div class="row">
         <input id="newMajorInput" type="text" placeholder="Nouveau grand point..." />
         <button id="btnAddMajor" class="btn-gold" type="button">+ Grand point</button>
@@ -243,22 +255,22 @@
   </div>
 
   <div id="view-history" class="card" style="display:none;">
-    <h3>🕒 Enregistrements horodatés (Mois en cours)</h3>
+    <h3>\ud83d\udd52 Enregistrements horodat\u00e9s (Mois en cours)</h3>
     <div id="historyList"></div>
   </div>
 
   <div id="view-archives" class="card" style="display:none;">
-    <h3>🗂️ Archives mensuelles (Rien n'est supprimé)</h3>
+    <h3>\ud83d\uddc2\ufe0f Archives mensuelles (Rien n'est supprim\u00e9)</h3>
     <div id="archivesList"></div>
   </div>
 
   <div id="view-coach" class="card" style="display:none;">
-    <h3>💡 Solution fin de mois : réduire & épargner</h3>
+    <h3>\ud83d\udca1 Solution fin de mois : r\u00e9duire &amp; \u00e9pargner</h3>
     <div id="coachList"></div>
   </div>
 
   <div id="view-account" class="card" style="display:none;">
-    <h3>☁️ Connexion & Synchronisation Supabase</h3>
+    <h3>\u2601\ufe0f Connexion &amp; Synchronisation Supabase</h3>
     <div id="syncInfo" class="muted" style="margin-bottom:10px;"></div>
     <div class="row">
       <input id="authEmail" type="email" placeholder="Ton adresse email" />
@@ -267,31 +279,40 @@
     <div class="row">
       <button id="btnAuth" class="btn-gold" type="button">Connexion / Inscription</button>
       <button id="btnSync" type="button">Synchroniser</button>
-      <button id="btnLogout" type="button">Déconnexion</button>
+      <button id="btnLogout" type="button">D\u00e9connexion</button>
     </div>
     <div id="authStatus" class="muted"></div>
   </div>
 
   <script>
-    const SUPABASE_URL = "https://ednbghubjpmnxwuezdan.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_CAJxZ43_wqraVmooOtE5Ig_C93p9YuU";
-    const DB_KEY = "methode_sme_clean_v1";
+    window.onerror = function (msg, line, col) {
+      var b = document.getElementById("errBanner");
+      if (b) {
+        b.style.display = "block";
+        b.textContent = "Erreur script (ligne " + line + ") : " + msg;
+      }
+      return false;
+    };
 
-    const INITIAL_DATA = {
+    var SUPABASE_URL = "https://ednbghubjpmnxwuezdan.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_CAJxZ43_wqraVmooOtE5Ig_C93p9YuU";
+    var DB_KEY = "methode_sme_v6";
+
+    var INITIAL_DATA = {
       maison: [
         {
           id: "m_prep",
-          name: "Nourriture préparée",
-          subs: ["Tomate", "Oignon", "Sel", "Pâte de tomate"]
+          name: "Nourriture pr\u00e9par\u00e9e",
+          subs: ["Tomate", "Oignon", "Sel", "P\u00e2te de tomate"]
         },
         {
           id: "m_achat",
-          name: "Nourriture achetée",
+          name: "Nourriture achet\u00e9e",
           subs: ["Haricots", "Riz gras"]
         },
-        { id: "m_elec", name: "Électricité", subs: ["Facture / Recharge"] },
+        { id: "m_elec", name: "\u00c9lectricit\u00e9", subs: ["Facture / Recharge"] },
         { id: "m_eau", name: "Eau", subs: ["Facture / Bidon"] },
-        { id: "m_lessive", name: "Lessive", subs: ["Savon / Détergent"] },
+        { id: "m_lessive", name: "Lessive", subs: ["Savon / D\u00e9tergent"] },
         { id: "m_pressing", name: "Pressing", subs: ["Lavage / Repassage"] }
       ],
       sylva: [
@@ -299,25 +320,25 @@
         { id: "s_nourriture", name: "Nourriture", subs: ["Repas / Encas"] },
         { id: "s_parking", name: "Parking", subs: ["Stationnement / Gardien"] },
         { id: "s_alcool", name: "Alcool", subs: ["Boissons"] },
-        { id: "s_mega", name: "Unité / Méga", subs: ["Crédit / Forfait"] },
+        { id: "s_mega", name: "Unit\u00e9 / M\u00e9ga", subs: ["Cr\u00e9dit / Forfait"] },
         { id: "s_chaussures", name: "Chaussures", subs: ["Achat / Entretien"] },
         { id: "s_chaussettes", name: "Chaussettes", subs: ["Achat"] },
-        { id: "s_habits", name: "Habits / Pull", subs: ["Vêtements / Pull"] },
-        { id: "s_revenus", name: "Revenus divers", subs: ["Entrées / Gains"] }
+        { id: "s_habits", name: "Habits / Pull", subs: ["V\u00eatements / Pull"] },
+        { id: "s_revenus", name: "Revenus divers", subs: ["Entr\u00e9es / Gains"] }
       ]
     };
 
-    let mode = "maison";
-    let sb = null;
-    let user = null;
+    var mode = "maison";
+    var sb = null;
+    var user = null;
 
     try {
-      if (window.supabase && SUPABASE_URL.startsWith("https://")) {
+      if (window.supabase && SUPABASE_URL.indexOf("https://") === 0) {
         sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
-    } catch (_) {}
+    } catch (e) {}
 
-    function freshApp() {
+    function cloneInit() {
       return {
         groups: JSON.parse(JSON.stringify(INITIAL_DATA)),
         tx: [],
@@ -327,52 +348,55 @@
 
     function loadApp() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
-        if (!raw) return freshApp();
-        const parsed = JSON.parse(raw);
-        const app = freshApp();
-        if (parsed && parsed.groups) {
-          if (Array.isArray(parsed.groups.maison) && parsed.groups.maison.length) {
-            app.groups.maison = parsed.groups.maison;
+        var raw = localStorage.getItem(DB_KEY);
+        if (!raw) return cloneInit();
+        var p = JSON.parse(raw);
+        var res = cloneInit();
+        if (p && p.groups) {
+          if (Array.isArray(p.groups.maison) && p.groups.maison.length > 0) {
+            res.groups.maison = p.groups.maison;
           }
-          if (Array.isArray(parsed.groups.sylva) && parsed.groups.sylva.length) {
-            app.groups.sylva = parsed.groups.sylva;
+          if (Array.isArray(p.groups.sylva) && p.groups.sylva.length > 0) {
+            res.groups.sylva = p.groups.sylva;
           }
         }
-        if (parsed && Array.isArray(parsed.tx)) app.tx = parsed.tx;
-        if (parsed && Array.isArray(parsed.queue)) app.queue = parsed.queue;
-        return app;
-      } catch (_) {
-        return freshApp();
+        if (p && Array.isArray(p.tx)) res.tx = p.tx;
+        if (p && Array.isArray(p.queue)) res.queue = p.queue;
+        return res;
+      } catch (e) {
+        return cloneInit();
       }
     }
 
-    let app = loadApp();
+    var app = loadApp();
 
     function saveApp() {
-      localStorage.setItem(DB_KEY, JSON.stringify(app));
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(app));
+      } catch (e) {}
     }
 
     function monthNow() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      var d = new Date();
+      var m = d.getMonth() + 1;
+      return d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
     }
 
     function fcfa(val) {
-      return `${Number(val || 0).toLocaleString("fr-FR")} FCFA`;
+      var n = Number(val || 0);
+      return n.toLocaleString("fr-FR") + " FCFA";
     }
 
     function dtLabel(iso) {
-      const d = new Date(iso);
-      return isNaN(d.getTime())
-        ? ""
-        : d.toLocaleString("fr-FR", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-          });
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString("fr-FR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
     }
 
     function norm(s) {
@@ -392,35 +416,38 @@
     }
 
     function refreshBadge() {
-      const badge = document.getElementById("netBadge");
-      const q = app.queue.length;
+      var badge = document.getElementById("netBadge");
+      var q = app.queue.length;
       if (!navigator.onLine) {
-        badge.textContent = "Hors ligne • Local";
+        badge.textContent = "Hors ligne \u2022 Local";
         badge.style.color = "#f59e0b";
       } else if (q > 0) {
-        badge.textContent = `En ligne • ${q} à synchro`;
+        badge.textContent = "En ligne \u2022 " + q + " \u00e0 synchro";
         badge.style.color = "#f59e0b";
       } else {
-        badge.textContent = user ? "En ligne • Cloud OK" : "En ligne • Prêt";
+        badge.textContent = user ? "En ligne \u2022 Cloud OK" : "En ligne \u2022 Pr\u00eat";
         badge.style.color = "#22c55e";
       }
-      document.getElementById("syncInfo").textContent =
-        `Réseau : ${navigator.onLine ? "En ligne" : "Hors ligne"} | Compte : ${
-          user ? user.email : "Local"
-        } | En attente : ${q}`;
+      var info = document.getElementById("syncInfo");
+      if (info) {
+        info.textContent =
+          "R\u00e9seau : " + (navigator.onLine ? "En ligne" : "Hors ligne") +
+          " | Compte : " + (user ? user.email : "Local") +
+          " | En attente : " + q;
+      }
     }
 
     function styleTypeSelect() {
-      const sel = document.getElementById("txType");
+      var sel = document.getElementById("txType");
       sel.style.color = sel.value === "income" ? "#22c55e" : "#ef4444";
     }
 
     function switchMode(nextMode) {
-      mode = nextMode;
+      mode = nextMode === "sylva" ? "sylva" : "maison";
       document.getElementById("btnMaison").classList.toggle("active", mode === "maison");
       document.getElementById("btnSylva").classList.toggle("active", mode === "sylva");
 
-      const typeSel = document.getElementById("txType");
+      var typeSel = document.getElementById("txType");
       if (mode === "maison") {
         typeSel.value = "expense";
         typeSel.disabled = true;
@@ -432,42 +459,55 @@
       renderView();
     }
 
-    function renderSelects(selectedTarget = null) {
-      const groups = app.groups[mode];
-      const targetSel = document.getElementById("txTarget");
-      const parentSel = document.getElementById("parentMajorSelect");
+    function renderSelects(selectedTarget) {
+      var groups = app.groups[mode] || [];
+      var targetSel = document.getElementById("txTarget");
+      var parentSel = document.getElementById("parentMajorSelect");
 
-      const tOpts = [];
-      const pOpts = [];
+      var tOpts = [];
+      var pOpts = [];
 
-      groups.forEach(g => {
-        pOpts.push(`<option value="${esc(g.id)}">${esc(g.name)}</option>`);
-        if (g.subs && g.subs.length) {
-          g.subs.forEach(sub => {
-            tOpts.push(`<option value="sub:${esc(g.id)}::${esc(sub)}">${esc(g.name)} → ${esc(sub)}</option>`);
-          });
+      for (var i = 0; i < groups.length; i++) {
+        var g = groups[i];
+        pOpts.push('<option value="' + esc(g.id) + '">' + esc(g.name) + "</option>");
+        if (g.subs && g.subs.length > 0) {
+          for (var j = 0; j < g.subs.length; j++) {
+            var sub = g.subs[j];
+            var v = "sub:" + g.id + "::" + sub;
+            tOpts.push('<option value="' + esc(v) + '">' + esc(g.name) + " > " + esc(sub) + "</option>");
+          }
         } else {
-          tOpts.push(`<option value="maj:${esc(g.id)}">${esc(g.name)}</option>`);
+          tOpts.push('<option value="maj:' + esc(g.id) + '">' + esc(g.name) + "</option>");
         }
-      });
+      }
 
       targetSel.innerHTML = tOpts.join("");
       parentSel.innerHTML = pOpts.join("");
-      if (selectedTarget && [...targetSel.options].some(o => o.value === selectedTarget)) {
-        targetSel.value = selectedTarget;
+
+      if (selectedTarget) {
+        for (var k = 0; k < targetSel.options.length; k++) {
+          if (targetSel.options[k].value === selectedTarget) {
+            targetSel.value = selectedTarget;
+            break;
+          }
+        }
       }
     }
 
     function addMajor() {
-      const inp = document.getElementById("newMajorInput");
-      const name = inp.value.trim();
+      var inp = document.getElementById("newMajorInput");
+      var name = inp.value.trim();
       if (!name) return;
-      const groups = app.groups[mode];
-      if (!groups.some(g => norm(g.name) === norm(name))) {
-        const id = "g_" + Date.now();
-        groups.push({ id, name, subs: [] });
+      var groups = app.groups[mode];
+      var exists = false;
+      for (var i = 0; i < groups.length; i++) {
+        if (norm(groups[i].name) === norm(name)) exists = true;
+      }
+      if (!exists) {
+        var id = "g_" + Date.now();
+        groups.push({ id: id, name: name, subs: [] });
         saveApp();
-        renderSelects(`maj:${id}`);
+        renderSelects("maj:" + id);
         document.getElementById("parentMajorSelect").value = id;
         renderView();
       }
@@ -475,89 +515,112 @@
     }
 
     function delMajor(id) {
-      const g = app.groups[mode].find(x => x.id === id);
-      if (!g) return;
-      if (!confirm(`Supprimer le grand point "${g.name}" ?`)) return;
-      app.groups[mode] = app.groups[mode].filter(x => x.id !== id);
+      var groups = app.groups[mode];
+      var target = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].id === id) target = groups[i];
+      }
+      if (!target) return;
+      if (!confirm('Supprimer le grand point "' + target.name + '" ?')) return;
+      app.groups[mode] = groups.filter(function (x) { return x.id !== id; });
       saveApp();
       renderSelects();
       renderView();
     }
 
     function addSub() {
-      const pId = document.getElementById("parentMajorSelect").value;
-      const inp = document.getElementById("newSubInput");
-      const subName = inp.value.trim();
+      var pId = document.getElementById("parentMajorSelect").value;
+      var inp = document.getElementById("newSubInput");
+      var subName = inp.value.trim();
       if (!pId || !subName) return;
-      const g = app.groups[mode].find(x => x.id === pId);
+
+      var groups = app.groups[mode];
+      var g = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].id === pId) g = groups[i];
+      }
       if (!g) return;
       g.subs = g.subs || [];
-      if (!g.subs.some(s => norm(s) === norm(subName))) {
+      var dup = false;
+      for (var j = 0; j < g.subs.length; j++) {
+        if (norm(g.subs[j]) === norm(subName)) dup = true;
+      }
+      if (!dup) {
         g.subs.push(subName);
         saveApp();
-        renderSelects(`sub:${g.id}::${subName}`);
+        renderSelects("sub:" + g.id + "::" + subName);
         renderView();
       }
       inp.value = "";
     }
 
     function delSub(gId, subName) {
-      const g = app.groups[mode].find(x => x.id === gId);
+      var groups = app.groups[mode];
+      var g = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].id === gId) g = groups[i];
+      }
       if (!g) return;
-      if (!confirm(`Supprimer le sous-point "${subName}" ?`)) return;
-      g.subs = (g.subs || []).filter(s => s !== subName);
+      if (!confirm('Supprimer le sous-point "' + subName + '" ?')) return;
+      g.subs = (g.subs || []).filter(function (s) { return s !== subName; });
       saveApp();
       renderSelects();
       renderView();
     }
 
     function resolveTarget(val) {
-      const groups = app.groups[mode];
-      if (val && val.startsWith("sub:")) {
-        const raw = val.slice(4);
-        const idx = raw.indexOf("::");
-        const gId = raw.slice(0, idx);
-        const sub = raw.slice(idx + 2);
-        const g = groups.find(x => x.id === gId);
+      var groups = app.groups[mode] || [];
+      if (val && val.indexOf("sub:") === 0) {
+        var raw = val.slice(4);
+        var idx = raw.indexOf("::");
+        var gId = raw.slice(0, idx);
+        var sub = raw.slice(idx + 2);
+        var g = null;
+        for (var i = 0; i < groups.length; i++) {
+          if (groups[i].id === gId) g = groups[i];
+        }
         return {
           groupId: gId,
-          groupName: g ? g.name : "Catégorie",
+          groupName: g ? g.name : "Cat\u00e9gorie",
           subName: sub,
-          label: `${g ? g.name : "Catégorie"} — ${sub}`
+          label: (g ? g.name : "Cat\u00e9gorie") + " - " + sub
         };
       }
-      const gId = val && val.startsWith("maj:") ? val.slice(4) : val;
-      const g = groups.find(x => x.id === gId) || groups[0];
+      var gId2 = val && val.indexOf("maj:") === 0 ? val.slice(4) : val;
+      var g2 = groups[0] || null;
+      for (var j = 0; j < groups.length; j++) {
+        if (groups[j].id === gId2) g2 = groups[j];
+      }
       return {
-        groupId: g ? g.id : "gen",
-        groupName: g ? g.name : "Général",
+        groupId: g2 ? g2.id : "gen",
+        groupName: g2 ? g2.name : "G\u00e9n\u00e9ral",
         subName: null,
-        label: g ? g.name : "Général"
+        label: g2 ? g2.name : "G\u00e9n\u00e9ral"
       };
     }
 
-    function recordTx(custom = null) {
-      const amt = custom ? custom.amount : Number(document.getElementById("txAmount").value);
-      const tgt = custom ? custom.target : document.getElementById("txTarget").value;
-      const type = mode === "maison" ? "expense" : (custom ? custom.type : document.getElementById("txType").value);
-      const note = custom ? custom.note : document.getElementById("txNote").value.trim();
+    function recordTx(custom) {
+      var amt = custom ? custom.amount : Number(document.getElementById("txAmount").value);
+      var tgt = custom ? custom.target : document.getElementById("txTarget").value;
+      var type = mode === "maison" ? "expense" : (custom ? custom.type : document.getElementById("txType").value);
+      var note = custom ? custom.note : document.getElementById("txNote").value.trim();
 
       if (!amt || amt <= 0) {
         alert("Entre un montant valide en FCFA.");
         return;
       }
 
-      const info = resolveTarget(tgt);
-      const item = {
+      var info = resolveTarget(tgt);
+      var item = {
         id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        mode,
-        type,
+        mode: mode,
+        type: type,
         groupId: info.groupId,
         groupName: info.groupName,
         subName: info.subName,
         category: info.label,
         amount: Math.round(amt),
-        note,
+        note: note || "",
         month: monthNow(),
         createdAt: new Date().toISOString()
       };
@@ -567,56 +630,4 @@
       saveApp();
 
       if (!custom) {
-        document.getElementById("txAmount").value = "";
-        document.getElementById("txNote").value = "";
-      }
-
-      renderView();
-      refreshBadge();
-      if (navigator.onLine && user) syncData();
-    }
-
-    function matchVoiceTarget(text) {
-      const t = norm(text);
-      const groups = app.groups[mode];
-
-      for (const g of groups) {
-        for (const s of (g.subs || [])) {
-          if (t.includes(norm(s))) return `sub:${g.id}::${s}`;
-        }
-        if (t.includes(norm(g.name))) {
-          return (g.subs && g.subs.length) ? `sub:${g.id}::${g.subs[0]}` : `maj:${g.id}`;
-        }
-      }
-      const first = groups[0];
-      return first ? ((first.subs && first.subs.length) ? `sub:${first.id}::${first.subs[0]}` : `maj:${first.id}`) : "";
-    }
-
-    function startVoiceInput() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const st = document.getElementById("voiceStatus");
-      if (!SR) {
-        st.textContent = "Micro non disponible ici : saisis manuellement.";
-        return;
-      }
-      const rec = new SR();
-      rec.lang = "fr-FR";
-      st.textContent = "🎙️ Écoute en cours...";
-      rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript.trim();
-        const m = spoken.match(/(\d[\d\s.,]*)/);
-        const amt = m ? Number(m[1].replace(/[^\d]/g, "")) : 0;
-        const type = (mode === "sylva" && /(revenu|recu|reçu|gagne|gagné|vente|salaire)/i.test(spoken))
-          ? "income"
-          : "expense";
-        const tgt = matchVoiceTarget(spoken);
-        renderSelects(tgt);
-        if (mode === "sylva") {
-          document.getElementById("txType").value = type;
-          styleTypeSelect();
-        }
-        document.getElementById("txAmount").value = amt || "";
-        document.getElementById("txNote").value = spoken;
-        if (amt > 0) {
-          recordTx({ amount: amt, target: tgt, type, note: spoken });
-          st.textContent = `
+        document.getElementById("txAmount").value 
